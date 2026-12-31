@@ -4,7 +4,7 @@
 @media (max-width: 900px) {
   html { scroll-padding-top: 90px; }
   .page { margin-left: 0; }
-  .topbar { display: flex; position: sticky; top: 8px; z-index: 20; align-items: center; gap: 1rem; margin: 8px; padding: .5rem 4rem .5rem .6rem; min-height: 56px; background: var(--glass); border: 1px solid var(--border); border-radius: 99px; backdrop-filter: blur(16px); color: var(--accent-2); }
+  .topbar { display: flex; position: sticky; top: 8px; z-index: 19; align-items: center; gap: 1rem; margin: 8px; padding: .5rem 4rem .5rem .6rem; min-height: 56px; background: var(--glass); border: 1px solid var(--border); border-radius: 99px; backdrop-filter: blur(16px); color: var(--accent-2); }
   .theme-toggle { top: 13px; right: 15px; }
   .nav-toggle { display: inline-block; }
   .sidebar { top: 0; bottom: 0; left: 0; border-radius: 0 28px 28px 0; background: var(--surface); visibility: hidden; translate: -105% 0; transition: translate .3s, visibility .3s; }

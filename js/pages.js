@@ -4,7 +4,7 @@
 const HIGHLIGHTS = FACILITIES.filter((f) => ['Library', 'Sports Complex', 'Computer Labs'].includes(f.name));
 
 const sectionHead = (title, href, label) => `
-  <div class="section-head"><h2>${title}</h2><a href="${href}">${label} &rarr;</a></div>`;
+  <div class="section-head"><h2>${title}</h2><a href="${href}">${label}</a></div>`;
 
 const previewList = (items) => `<ul class="list">${items
   .map(([title, note, href]) => `<li><a href="${href}">${title}</a><div class="meta">${note}</div></li>`)

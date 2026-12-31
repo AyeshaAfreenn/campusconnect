@@ -96,7 +96,7 @@ ul.meta { padding-left: 1.1rem; }
 .toolbar .field:first-child { flex: 1 1 220px; }
 label { font-weight: 700; font-size: .88rem; }
 .check { display: flex; align-items: center; gap: .4rem; min-height: 46px; accent-color: var(--pink); }
-input[type="search"], input[type="text"], input[type="email"], select, textarea {
+input[type="search"], input[type="text"], input[type="email"], input[type="password"], select, textarea {
   font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--field-border); border-radius: 14px; padding: .6rem .85rem; width: 100%; transition: box-shadow .25s, border-color .25s;
 }
 input:focus, select:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent); }
@@ -149,12 +149,3 @@ dialog::backdrop { background: rgba(5, 7, 24, .66); backdrop-filter: blur(5px); 
 .contact-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
 .contact-layout .panel { margin-top: 1rem; }
 .intro-split { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 1.5rem; align-items: center; margin-bottom: 1rem; }
-
-/* Closeable sidebar */
-.side-close { display: block; margin: 0 0 1rem auto; }
-.side-open { display: none; }
-@media (min-width: 901px) {
-  .nav-closed .sidebar { display: none; }
-  .nav-closed .page { margin-left: 0; padding-top: 56px; }
-  .nav-closed .side-open { display: inline-block; position: fixed; top: 12px; left: 12px; z-index: 22; }
-}

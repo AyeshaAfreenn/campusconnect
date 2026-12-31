@@ -12,7 +12,7 @@ No installation, build step, server or internet connection is needed.
 - `index.html` — shared header, sidebar, dialogs and script loading
 - `css/themes.css` — fonts and Vice City colour roles (dark and light)
 - `css/style.css`, `css/animations.css`, `css/responsive.css`
-- `js/data.js`, `app.js`, `storage.js`, `navigation.js`
+- `js/data.js`, `app.js`, `auth.js`, `storage.js`, `navigation.js`
 - `js/theme.js` — light/dark ink reveal
 - `js/animations.js` — orbit cards, card swap, spotlight/tilt, Motion reveals
 - `js/pages.js`, `events.js`, `announcements.js`, `societies.js`, `contact.js`, `dashboard.js`

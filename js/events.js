@@ -23,7 +23,7 @@ function eventCard(event) {
 
 function registerForEvent(id) {
   const event = EVENTS.find((e) => e.id === id);
-  if (!event) return;
+  if (!event || !requireLogin()) return;
   if (state.registrations.includes(id)) {
     toast(`You are already registered for ${event.title}.`, 'bad');
     return;
@@ -31,7 +31,7 @@ function registerForEvent(id) {
   state.registrations.push(id);
   saveList('registrations');
   refresh();
-  showDialog('Registration confirmed', `${STUDENT.name}, you are registered for ${event.title} on ${formatDate(event.date)} at ${event.venue}.`);
+  showDialog('Registration confirmed', `${currentUser().name}, you are registered for ${event.title} on ${formatDate(event.date)} at ${event.venue}.`);
 }
 
 function cancelRegistration(id) {

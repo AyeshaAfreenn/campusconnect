@@ -39,8 +39,8 @@ const readMessages = () => {
 };
 
 function loadState() {
-  state.registrations = readIds(STORE_KEYS.registrations, EVENTS);
-  state.memberships = readIds(STORE_KEYS.memberships, SOCIETIES);
+  state.registrations = readIds(userKey('registrations'), EVENTS);
+  state.memberships = readIds(userKey('memberships'), SOCIETIES);
 
   const prefs = readStore(STORE_KEYS.preferences, {});
   state.eventFilters.category = EVENT_CATEGORIES.includes(prefs.eventCategory) ? prefs.eventCategory : 'All';
@@ -51,7 +51,7 @@ function loadState() {
 
 /* Saves one list and warns if the browser refuses. */
 function saveList(name) {
-  if (!writeStore(STORE_KEYS[name], state[name])) {
+  if (!writeStore(userKey(name), state[name])) {
     toast('Your browser blocked saving. This change will be lost on reload.', 'bad');
   }
 }

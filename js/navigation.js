@@ -51,6 +51,7 @@ function onRouteChange() {
 }
 
 const actions = {
+  logout,
   register: (el) => registerForEvent(el.dataset.id),
   join: (el) => joinSociety(el.dataset.id),
   cancel: async (el) => {
@@ -86,24 +87,11 @@ window.addEventListener('hashchange', onRouteChange);
 /* Stay in step with changes made in another tab. */
 window.addEventListener('storage', () => {
   loadState();
+  updateAccountNav();
   applyTheme(readTheme());
   if (currentRoute().page !== 'contact') refresh(); // never wipe a half-typed form
 });
 
 $('#year').textContent = new Date().getFullYear();
+updateAccountNav();
 draw();
-
-/* Close and reopen the sidebar. */
-$('#side-close').addEventListener('click', () => {
-  if (window.innerWidth > 900) {
-    document.body.classList.add('nav-closed');
-    $('#side-open').focus();
-  } else {
-    setMenu(false);
-    navToggle.focus();
-  }
-});
-$('#side-open').addEventListener('click', () => {
-  document.body.classList.remove('nav-closed');
-  $('#side-close').focus();
-});

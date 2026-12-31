@@ -6,7 +6,9 @@ const linkList = (items, emptyText, href, label) => items.length
 
 Pages.dashboard = {
   title: 'Dashboard',
+  mount() { if (!currentUser()) Pages.login.mount(); },
   render() {
+    if (!currentUser()) return Pages.login.render();
     const events = EVENTS.filter((e) => state.registrations.includes(e.id)).sort(byDate('asc'))
       .map((e) => `<li><a href="#/events/${e.id}">${e.title}</a><div class="meta">${formatDate(e.date)} · ${e.venue}</div><button type="button" class="btn" data-action="cancel" data-id="${e.id}">Cancel registration</button></li>`);
     const societies = SOCIETIES.filter((s) => state.memberships.includes(s.id))
@@ -16,8 +18,8 @@ Pages.dashboard = {
     const important = ANNOUNCEMENTS.filter((a) => a.important).length;
     return `
       <section class="hero">
-        <h1>Welcome back, ${STUDENT.name}</h1>
-        <p>${STUDENT.programme} · Semester ${STUDENT.semester} · ${STUDENT.id} (sample student)</p>
+        <h1>Welcome back, ${escapeHTML(currentUser().name)}</h1>
+        <p>${escapeHTML(currentUser().email)}</p>
       </section>
       <section class="section">
         <h2>Activity summary</h2>

@@ -22,7 +22,7 @@ function societyCard(s) {
 
 function joinSociety(id) {
   const society = SOCIETIES.find((s) => s.id === id);
-  if (!society) return;
+  if (!society || !requireLogin()) return;
   if (state.memberships.includes(id)) {
     toast(`You are already a member of the ${society.name}.`, 'bad');
     return;
@@ -30,7 +30,7 @@ function joinSociety(id) {
   state.memberships.push(id);
   saveList('memberships');
   refresh();
-  showDialog('Membership confirmed', `Welcome, ${STUDENT.name}. You have joined the ${society.name}.`);
+  showDialog('Membership confirmed', `Welcome, ${currentUser().name}. You have joined the ${society.name}.`);
 }
 
 function leaveSociety(id) {
