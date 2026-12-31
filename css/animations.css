@@ -22,9 +22,8 @@
 .orbit { position: relative; height: 460px; margin-top: 1.5rem; touch-action: pan-y; user-select: none; cursor: grab; }
 .orbit:active { cursor: grabbing; }
 .orbit-ring { position: absolute; inset: 88px 80px; border: 1.5px dashed color-mix(in srgb, var(--accent) 45%, transparent); border-radius: 50%; }
-.orbit-core { position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 55; display: grid; justify-items: center; gap: .4rem; animation: float 5s ease-in-out infinite alternate; }
+.orbit-core { position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 55; display: grid; justify-items: center; gap: .4rem; }
 .orbit-core img { filter: drop-shadow(0 0 24px var(--pink)); }
-@keyframes float { to { margin-top: -14px; } }
 .orbit-card { position: absolute; left: 50%; top: 50%; width: 168px; padding: 8px 8px 12px; display: flex; flex-direction: column; text-align: left; text-decoration: none; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 22px; box-shadow: var(--shadow); line-height: 1.3; }
 .orbit-card img { aspect-ratio: 16 / 11; object-fit: cover; border-radius: 15px; margin-bottom: .5rem; pointer-events: none; }
 .orbit-card small { color: var(--accent); font-weight: 800; font-size: .66rem; text-transform: uppercase; letter-spacing: .08em; }
@@ -76,3 +75,9 @@ dialog[open] { animation: pop .35s cubic-bezier(.3, 1.4, .5, 1); }
   .rotator b:first-child { opacity: 1; translate: 0; filter: none; }
 }
 .swap { overflow-x: clip; }
+
+/* Phone layout (class added by startOrbit) */
+.orbit.orbit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; height: auto; cursor: auto; user-select: auto; }
+.orbit-grid .orbit-ring { display: none; }
+.orbit-grid .orbit-core { position: static; translate: none; grid-column: 1 / -1; grid-row: 2; padding: .75rem 0; }
+.orbit-grid .orbit-card { position: static; width: auto; }

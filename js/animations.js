@@ -32,7 +32,13 @@ function cardSwap() {
 /* ---------- Behaviour ---------- */
 function startOrbit(box) {
   const cards = [...box.querySelectorAll('.orbit-card')];
-  if (window.innerWidth < 600) cards.splice(6).forEach((card) => card.remove()); // less crowding on phones
+  // Phones get a still layout: two cards, the logo, then two cards.
+  if (window.matchMedia('(max-width: 600px)').matches) {
+    cards.slice(4).forEach((card) => card.remove());
+    box.classList.add('orbit-grid');
+    box.setAttribute('aria-label', 'Featured events and societies');
+    return;
+  }
   const step = (Math.PI * 2) / cards.length;
   let turn = Math.PI / 2, lastX = null, moved = 0, velocity = 0, hover = false, visible = true, previous = performance.now();
 
