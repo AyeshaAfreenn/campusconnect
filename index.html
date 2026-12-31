@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="CampusConnect: events, societies, announcements and facilities at Northbridge University.">
+  <title>CampusConnect | Northbridge University</title>
+  <link rel="icon" href="assets/icons/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"><i></i><i></i><i></i><b></b><b></b></div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <button type="button" class="theme-toggle" id="theme-toggle">
+    <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></svg>
+    <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 019.5 4 8.5 8.5 0 1020 14.5z"/></svg>
+  </button>
+  <button type="button" class="skip-link" id="skip-link">Skip to content</button>
+
+  <header class="topbar">
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="sidebar">Menu</button>
+    <strong>CampusConnect</strong>
+  </header>
+
+  <aside class="sidebar" id="sidebar">
+      <button type="button" class="btn side-close" id="side-close" aria-controls="sidebar">✕ Close</button>
+      <a class="brand" href="#/home">
+        <img src="assets/icons/logo.svg" alt="Northbridge University logo" width="40" height="40">
+        <span><strong>CampusConnect</strong><small>Northbridge University</small></span>
+      </a>
+      <nav id="main-nav" class="main-nav" aria-label="Main">
+        <a href="#/home" data-nav="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Home</a>
+        <a href="#/events" data-nav="events"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v15H4zM4 10h16M8 3v5M16 3v5"/></svg>Events</a>
+        <a href="#/announcements" data-nav="announcements"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l9 5V5l-9 5zM19 9v6"/></svg>Announcements</a>
+        <a href="#/societies" data-nav="societies"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM3 20a6 6 0 0112 0M16 5a3 3 0 010 6M18 14a5 5 0 013 5"/></svg>Societies</a>
+        <a href="#/facilities" data-nav="facilities"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5l8-2v18M12 9h8v12M3 21h18M7 8h2M7 12h2M7 16h2"/></svg>Facilities</a>
+        <a href="#/contact" data-nav="contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v13H3zM3 7l9 7 9-7"/></svg>Contact</a>
+        <a href="#/dashboard" data-nav="dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v9H4zM13 4h7v5h-7zM13 11h7v9h-7zM4 15h7v5H4z"/></svg>Dashboard</a>
+      </nav>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+  <button type="button" class="btn side-open" id="side-open" aria-controls="sidebar">☰ Menu</button>
+
+  <div class="page">
+
+  <main id="app" class="container" tabindex="-1">
+    <noscript><p>CampusConnect needs JavaScript. Please enable it and reload.</p></noscript>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h2>CampusConnect</h2>
+        <p>University life at Northbridge, in one place.</p>
+      </div>
+      <nav aria-label="Footer">
+        <h2>Explore</h2>
+        <a href="#/events">Events</a>
+        <a href="#/announcements">Announcements</a>
+        <a href="#/societies">Societies</a>
+        <a href="#/facilities">Facilities</a>
+      </nav>
+      <div>
+        <h2>Contact</h2>
+        <p>Student Centre, Northbridge University</p>
+        <a href="mailto:hello@northbridge.example">hello@northbridge.example</a>
+        <a href="#/contact">Send us a message</a>
+      </div>
+    </div>
+    <p class="container copyright">&copy; <span id="year"></span> CampusConnect. Sample data for demonstration.</p>
+  </footer>
+  </div>
+
+  <button type="button" class="back-to-top" id="back-to-top" hidden>&uarr; Top</button>
+  <div class="toast-region" id="toasts" role="status" aria-live="polite"></div>
+
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <h2 id="dialog-title"></h2>
+    <p id="dialog-message"></p>
+    <div class="actions">
+      <a class="btn btn-primary" id="dialog-link" href="#/dashboard">View dashboard</a>
+      <button type="button" class="btn" id="dialog-close">Close</button>
+    </div>
+  </dialog>
+
+  <dialog id="confirm" aria-labelledby="confirm-title">
+    <form method="dialog">
+      <h2 id="confirm-title"></h2>
+      <p id="confirm-message"></p>
+      <div class="actions">
+        <button class="btn" value="no">Keep it</button>
+        <button class="btn btn-primary" value="yes" id="confirm-yes">Yes</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="assets/vendor/motion.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/events.js"></script>
+  <script src="js/announcements.js"></script>
+  <script src="js/societies.js"></script>
+  <script src="js/pages.js"></script>
+  <script src="js/contact.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/navigation.js"></script>
+</body>
+</html>
