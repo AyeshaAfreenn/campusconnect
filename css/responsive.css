@@ -21,7 +21,7 @@
   .detail > img { height: 190px; }
   .row { flex-direction: column; }
   .row > img { width: 100%; height: 170px; }
-  .orbit { height: 370px; }
+  .orbit { height: 500px; }
   .orbit-ring { inset: 66px 50px; }
   .orbit-card { width: 120px; padding: 6px 6px 8px; border-radius: 18px; }
   .orbit-card span { font-size: .72rem; }
